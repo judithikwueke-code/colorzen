@@ -2,6 +2,8 @@
 
 **Status**: Draft v1.0 (Phase 0 — Planning)
 
+> **MVP v1 note**: v1 collects **no accounts and no personal data** beyond what the AdMob/Analytics SDKs themselves collect (device/advertising identifiers, standard mobile analytics) — this drastically shrinks the compliance surface versus the full design below (no user PII to protect, no COPPA-relevant child accounts since there's no account system at all). A Privacy Policy and an honest Google Play "Data Safety" form are still required at launch regardless, since AdMob/Analytics data collection alone triggers those requirements. §§1-2, 5, 6, 8 below describe **Post-MVP** controls that activate once accounts/billing/community/AI-generation ship; §3 (Storage rules for the static manifest bucket), §7 (input validation), §9 (rate limiting, once any backend exists), §11 (secrets), and §12 (incident response) are the parts still relevant to v1's minimal footprint.
+
 ## 1. Auth security
 
 - Firebase Auth default password policies enforced (min length, breach detection).

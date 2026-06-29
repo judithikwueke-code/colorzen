@@ -2,6 +2,8 @@
 
 **Status**: Draft v1.0 (Phase 0 — Planning). This document is the single source of truth for Firestore collection names and field shapes — [API_SPEC.md](API_SPEC.md), [SECURITY.md](SECURITY.md), and [MONETIZATION.md](MONETIZATION.md) reference these names and must not redefine them differently.
 
+> **MVP v1 note**: v1 uses **none of this**. The entire artwork catalog ships as a static JSON manifest (mirroring just the `artworks`/`categories` shape below) hosted on Cloud Storage or bundled in the app — no live Firestore database, no per-user documents, since v1 has no accounts. Every collection below (`users`, `userProgress`, `subscriptions`, `communityPosts`, etc.) is the **Post-MVP** target schema, built out collection-by-collection as each corresponding feature ships.
+
 ## 1. Design principles
 
 - **Subcollections over deep arrays/maps** for anything that grows per-user-per-item (progress, favorites, downloads) — keeps parent documents small, avoids the 1MB Firestore document-size limit at scale, and allows per-item reads instead of pulling a whole blob.

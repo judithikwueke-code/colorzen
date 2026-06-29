@@ -2,6 +2,8 @@
 
 **Status**: Draft v1.0 (Phase 0 — Planning)
 
+> **MVP v1 note**: risks #2 (AI generation cost/safety as a live feature), #7 (AI-content/Kids-Mode store policy), and #8 (AI provider dependency) don't apply yet — they activate only once those features ship Post-MVP. Risk #3 (CV pipeline accuracy) still matters for the one-time bootstrap batch, just at much lower stakes (founder reviews the output personally before publishing, no live user-facing failure mode). One new v1-specific risk is added as #11 below.
+
 | # | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|---|
 | 1 | **Large-image rendering performance on low-end Android** — coloring canvas could stutter/OOM on cheap devices, where most of this genre's audience actually is | High | High | Tiled canvas + region-buffer-as-PNG decode + `cacheWidth`/`cacheHeight` caps (see [ARCHITECTURE.md](ARCHITECTURE.md) §5.2); perf testing on a deliberately low-spec device/emulator profile as a manual gate before each milestone, not just flagship-device testing |
@@ -14,6 +16,7 @@
 | 8 | **Third-party AI provider dependency risk** — hosted provider (e.g. Replicate) outage, price change, or model deprecation | Medium | Medium | AI provider abstracted behind an internal interface in the Python service (`providers/replicate_client.py`, see [REPOSITORY_STRUCTURE.md](REPOSITORY_STRUCTURE.md) §3) so swapping providers never touches the Flutter app or the Cloud Functions contract |
 | 9 | **Trademark/name-collision risk for "ColorZen"** | Unknown (not yet checked) | Medium | Run a USPTO + Google Play / App Store name search before investing further in branding assets — flagged in [PRD.md](PRD.md) §8, not blocking Phase 0 documentation but should happen before Phase 1 asset creation |
 | 10 | **Self-hosted-AI revisit trigger** — at high volume, hosted API cost could exceed a dedicated GPU instance's cost | Low (near-term) | Low (near-term) | Documented revisit trigger: re-evaluate self-hosting (ComfyUI/Stable Diffusion) only if monthly generation volume reaches the tens-of-thousands-of-images range, per [ARCHITECTURE.md](ARCHITECTURE.md) AI-pipeline decision — not a v1 concern |
+| 11 | **Static content catalog feels stale without a live backend** — v1 has no way to push new artwork without an app update | Medium | Low | Acceptable tradeoff for launch speed; ship a large-enough initial catalog (150-300+ pieces) to last several weeks of usage, and prioritize a lightweight remote-manifest fetch (a Cloud Storage JSON file, no Firestore needed) as the first Post-MVP improvement so new content can ship without app-store review cycles |
 
 ## Ongoing operational risk (not a one-time build risk)
 

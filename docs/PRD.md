@@ -4,6 +4,8 @@
 **Owner**: Solo founder, AI-assisted
 **Last updated**: 2026-06-29
 
+> **MVP-first pivot (2026-06-29)**: Confirmed direction — launch fast and cheap, start earning AdMob ad revenue as soon as possible. v1 ships with the coloring engine, an AI-bootstrapped artwork catalog, and local-only categories/search/favorites — **no accounts, no subscriptions, no community/gamification/family-kids/mindfulness features, no live in-app AI generation**. Everything below is the full long-term vision; §5 tags each feature **[MVP]** or **[Post-MVP]** so it's clear what ships now vs. later. See [ROADMAP.md](ROADMAP.md) and [INITIAL_IMPLEMENTATION_STRATEGY.md](INITIAL_IMPLEMENTATION_STRATEGY.md) for the revised fast-launch sequencing.
+
 ## 1. Vision
 
 ColorZen is a mobile-first, relaxation-focused Color-By-Number app. Users fill numbered regions of digital artwork with color to produce a finished picture, with progress saved across sessions and devices. ColorZen differentiates on three pillars: **original AI-bootstrapped content at scale**, **true offline-first design**, and **a calmer, less anxiety-inducing take on gamification** than typical genre entries.
@@ -44,45 +46,41 @@ Rationale: Android gives the largest, most fragmented device/performance test su
 
 ## 5. Feature list by theme
 
-Each feature is tagged with the implementation phase it belongs to (phase numbers and names are fixed across [ROADMAP.md](ROADMAP.md), [PROJECT_PLAN.md](PROJECT_PLAN.md), and [INITIAL_IMPLEMENTATION_STRATEGY.md](INITIAL_IMPLEMENTATION_STRATEGY.md)).
+Each feature is tagged **[MVP]** (ships in the fast-launch v1) or **[Post-MVP]** (deferred until after launch, once the app is live and earning). Phase numbers in parentheses refer to the original full-build sequencing in [ROADMAP.md](ROADMAP.md)/[PROJECT_PLAN.md](PROJECT_PLAN.md) for when each Post-MVP item gets picked back up.
 
-### Core / Account (Phase 1)
-- Email/password, Google Sign-In, Apple Sign-In, anonymous Guest Mode with later account linking
-- Home screen, dark mode, settings, accessibility options (text scaling, colorblind palette modes, screen-reader labels)
+### Core / Account
+- **[Post-MVP]** Email/password, Google Sign-In, Apple Sign-In, account linking — v1 ships with no accounts at all
+- **[MVP]** Home screen, dark mode, settings, accessibility options (text scaling, colorblind palette modes, screen-reader labels)
+- **[MVP]** Anonymous local app state only — no sign-in screen in v1
 
-### Coloring Engine (Phase 2)
-- Infinite zoom, smooth pan, touch-precise region fill
-- Undo/redo, autosave, progress tracking, "magic fill" (smart same-color region fill), hints
-- Offline-capable, optimized for low-end Android devices
-- Cloud sync of progress across devices
+### Coloring Engine
+- **[MVP]** Infinite zoom, smooth pan, touch-precise region fill
+- **[MVP]** Undo/redo, autosave (to local device storage), progress tracking, "magic fill", hints
+- **[MVP]** Offline-capable, optimized for low-end Android devices
+- **[Post-MVP]** Cloud sync of progress across devices (Phase 1/2 revisit, once accounts exist)
 
-### Content System (Phase 3)
-- Categories, search, favorites, downloads for offline use, daily challenge
-- Completed-artwork gallery
+### Content System
+- **[MVP]** Categories, search, favorites, downloads for offline use — all backed by local storage, not a user account
+- **[Post-MVP]** Full daily-challenge mechanic with bonus XP (a simple "recently completed" local list ships in MVP; XP doesn't exist yet)
 
-### Photo & AI Content Pipeline (Phase 4 build-out; Phase 8 for live in-app AI generation)
-- Photo-to-coloring conversion (user uploads a photo → coloring page), difficulty tiers: Easy (10 colors), Medium (20 colors), Hard (40 colors), Expert (80 colors)
-- AI-bootstrapped catalog (founder-run batch pipeline, pre-launch and ongoing) — primary content source strategy (confirmed with user)
-- Prompt-based AI generation as a live in-app feature, credit-limited (Phase 8)
+### Content Pipeline
+- **[MVP]** AI-bootstrapped catalog — run once by the founder as an offline batch job (hosted image-gen API → CV conversion script) to produce the initial artwork set; **not** a live in-app feature (Phase 4)
+- **[Post-MVP]** Photo-to-coloring conversion as a user-facing in-app feature (Phase 4 productization)
+- **[Post-MVP]** Prompt-based AI generation as a live in-app feature, credit-limited (Phase 8)
 
-### Monetization (Phase 5)
-- AdMob interstitial + rewarded ads (free tier)
-- Subscriptions: Monthly, Yearly, Lifetime (see [MONETIZATION.md](MONETIZATION.md) for exact pricing)
-- Premium: ad-free, unlimited hints, unlimited imports/downloads, exclusive categories, more AI generation credits, cloud backup
+### Monetization
+- **[MVP]** AdMob interstitial + banner/rewarded ads — the entire v1 revenue model
+- **[Post-MVP]** Subscriptions: Monthly, Yearly, Lifetime (Phase 5) — see [MONETIZATION.md](MONETIZATION.md)
+- **[Post-MVP]** Premium feature gating (unlimited hints/downloads, exclusive categories, cloud backup) — meaningless without accounts/subscriptions existing yet
 
-### Gamification (Phase 6)
+### Gamification — **[Post-MVP]** (Phase 6)
 - Daily rewards, achievements/badges, XP, streaks, optional leaderboards, seasonal events
-- Default experience is **non-competitive**; leaderboards are opt-in, not forced
 
-### Community (Phase 7)
-- Public profiles, sharing completed art, collections, likes, comments, following
-- Moderation queue, reporting, user-generated-content safeguards
+### Community — **[Post-MVP]** (Phase 7)
+- Public profiles, sharing, collections, likes, comments, following, moderation queue
 
-### Family & Kids (cross-cutting, Phase 1 foundation + Phase 6/7 depth)
-- Family Mode: parent account owns one or more child sub-profiles; parent can view child's completed gallery without exposing the child to public community features
-- Kids Mode: no ads, no public profile/community, no AI prompt generation, simplified content, COPPA-aligned design (see [SECURITY.md](SECURITY.md))
-- Educational content: light factual captions on selected categories (e.g., a planet artwork includes a one-line fact)
-- Mindfulness Mode: ambient soundscape option, calm session-summary screen instead of score-driven summary
+### Family & Kids, Mindfulness, Educational — **[Post-MVP]** (cross-cutting, Phase 6/7 depth)
+- Family Mode, Kids Mode, educational captions, Mindfulness Mode — all deferred. v1's single anonymous experience collects no personal data and has no targeted-ad/account exposure for minors, but it is not a *designed* kids product yet.
 
 ## 6. Success metrics / KPIs
 

@@ -2,6 +2,8 @@
 
 **Status**: Draft v1.0 (Phase 0 — Planning)
 
+> **MVP v1 note**: At launch, **AdMob ads are the only revenue stream** — this is the entire monetization model for v1. Subscriptions/IAP, the credit system, and the free/premium feature matrix below describe the **Post-MVP** target once accounts exist; none of it is built for launch. See [PRD.md](PRD.md) and [ROADMAP.md](ROADMAP.md) for the MVP-first sequencing.
+
 ## 1. Revenue streams overview
 
 1. **AdMob ads** (interstitial + rewarded) — free tier only.

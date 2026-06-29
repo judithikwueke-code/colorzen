@@ -2,6 +2,8 @@
 
 **Status**: Draft v1.0 (Phase 0 — Planning)
 
+> **MVP v1 note**: v1 only needs the `colorzen-app` repo. `colorzen-ai-service` isn't deployed at all for launch — the AI-bootstrap conversion pipeline (§3 below) runs as a one-off local script the founder runs manually, not a hosted service. Within `colorzen-app/lib/features/`, v1 only builds `coloring_engine`, `home`, `categories`, `search`, `favorites`, `downloads`, `settings` — every other feature folder listed in §2 is added later, one at a time, as each Post-MVP feature ships.
+
 ## 1. Two-repository decision
 
 `colorzen-app` (Flutter) and `colorzen-ai-service` (Python) are **separate repositories**: different languages, different dependency ecosystems, different deploy targets (app stores vs. Cloud Run), and different CI pipelines. Keeping them separate avoids a monorepo's cross-language tooling overhead for a solo founder, at the cost of needing to keep [API_SPEC.md](API_SPEC.md) as the explicit, versioned contract between them.

@@ -2,6 +2,8 @@
 
 **Status**: Draft v1.0 (Phase 0 — Planning). Field/collection names below must match [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) exactly.
 
+> **MVP v1 note**: v1 ships with **zero custom backend** — no Cloud Functions, no Python service running live, no webhooks. The one-time AI-bootstrapped catalog generation (see [PRD.md](PRD.md) §5) runs the pipeline in §4 below as a local/offline script, not a deployed Cloud Run service. Everything in this document is the **Post-MVP** API surface, built out function-by-function as billing/AI-generation/community features ship.
+
 ## 1. Conventions
 
 - **App ↔ Backend**: Firebase **Callable Functions** (not plain HTTPS) — they handle auth context (`context.auth`) automatically, simplifying client code and avoiding manual token plumbing.

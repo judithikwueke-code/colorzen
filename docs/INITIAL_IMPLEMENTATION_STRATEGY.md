@@ -1,37 +1,42 @@
 # ColorZen — Initial Implementation Strategy
 
-**Status**: Draft v1.0 (Phase 0 — Planning). This is the narrow, tactical "what do I actually type first" extract of [PROJECT_PLAN.md](PROJECT_PLAN.md)'s Phase 1 → early Phase 2.
+**Status**: Draft v2.0 — MVP-first pivot (2026-06-29). This is the narrow, tactical "what do I actually type first" extract of [PROJECT_PLAN.md](PROJECT_PLAN.md)'s MVP fast-track, Steps 0-2.
 
-## 1. Definition of "done with Phase 0"
+## 1. Definition of "ready to start coding"
 
-All 12 documents in this package (PRD, REFERENCE_ANALYSIS, ARCHITECTURE, DATABASE_SCHEMA, API_SPEC, SECURITY, MONETIZATION, REPOSITORY_STRUCTURE, TECHNICAL_RISKS, ROADMAP, PROJECT_PLAN, and this document) reviewed and approved by the founder. No code is written before that approval, per the founder's standing instruction.
+The 12-document planning package is approved (it is). No further doc revision is required before Step 0 — this document supersedes the original full-spec version for sequencing purposes; the rest of the planning set remains valid as the Post-MVP target architecture.
 
-## 2. Day-one setup checklist (Phase 1 start)
+## 2. Toolchain setup (Step 0)
 
-1. Create `colorzen-app` and `colorzen-ai-service` GitHub repositories.
-2. Create three Firebase projects: `colorzen-dev`, `colorzen-staging`, `colorzen-prod`.
-3. `flutter create colorzen_app`; commit the bare scaffold.
-4. Add Riverpod (`riverpod_generator`), GoRouter, Freezed, `json_serializable`, `flutter_hooks`, `responsive_framework` to `pubspec.yaml`.
-5. Add `flutter-ci.yml` GitHub Actions workflow (lint + test + build on PR) before the first feature PR, not after.
-6. Set branch protection on `main` (require CI pass + review) for both repos.
-7. Scaffold Fastlane lanes (not yet used until Phase 9/10, but configured now so release tooling isn't a last-minute scramble).
+Confirmed on this machine: Java 17 present (good — satisfies Android Gradle requirements), but **Flutter, Dart, ADB, and Firebase CLI are not installed**. Setup needed:
 
-## 3. Build-order rationale (Phase 1 → early Phase 2)
+1. Install the Flutter SDK (stable channel) for Windows.
+2. Install Android SDK command-line tools (`sdkmanager`, `platform-tools`, a build-tools version, a platform image) — full Android Studio is optional; the command-line tools alone are enough to build and deploy.
+3. Accept Android SDK licenses (`flutter doctor --android-licenses`).
+4. Add `flutter`/`dart`/`adb` to PATH.
+5. **Decide the test target**: a physical Android phone connected via USB with Developer Mode + USB debugging enabled (fastest path — no emulator setup, no virtualization/hardware-acceleration concerns) vs. an Android Virtual Device emulator (more setup, needs more disk space and CPU virtualization support, but doesn't require a spare phone). This choice should be made before installing the Android SDK so the right components are pulled.
+6. `flutter doctor` should report no blocking issues once the above is done.
 
-**Auth → navigation shell → theming → first coloring screen.** Rationale: you need a logged-in (or guest) user identity before almost anything else is meaningfully testable end-to-end (sync, favorites, even local progress benefits from having a stable uid to key local cache on) — building the coloring canvas against an undefined user context risks rework once auth lands. Theming comes after the navigation shell exists since it's applied to real screens, not built in isolation.
+## 3. Build order rationale
 
-## 4. First vertical slice (target milestone, within Phase 2)
+**App shell → coloring engine**, full stop — there is no auth step in this version, since v1 has no accounts (see [PRD.md](PRD.md) MVP pivot note). The app shell (theme, navigation, settings) exists mainly to have somewhere to mount the coloring-engine screen and to validate the Flutter toolchain is working before tackling the hardest part of the app.
 
-One **hardcoded** artwork, rendered with the **real** region-format renderer (per [ARCHITECTURE.md](ARCHITECTURE.md) §5.1) — tiled `CustomPainter`, region-buffer PNG decode, palette bar — and genuinely fillable by tapping regions. **No persistence yet** (no Firestore, no local DB) — this slice exists purely to prove the rendering/fill mechanic works and performs acceptably before any backend complexity is introduced. The test artwork itself can be hand-built (a small manually-authored `manifest.json`/`regions.png`/`region_index.json` triple) since the Python pipeline (Phase 4) doesn't exist yet.
+## 4. First vertical slice (target milestone)
+
+One **hand-authored** test artwork, rendered with the real region-format renderer (per [ARCHITECTURE.md](ARCHITECTURE.md) §5.1) — tiled `CustomPainter`, region-buffer PNG decode, palette bar — genuinely fillable by tapping regions, with working undo/redo. **No persistence required yet** for this first slice; the goal is purely to prove the rendering/fill mechanic works and performs acceptably on the chosen test device before adding storage or real content.
 
 ## 5. Second vertical slice
 
-Same artwork, now with progress **persisted to Firestore** for a real authed (or guest) user, plus the local offline cache wired in (per [ARCHITECTURE.md](ARCHITECTURE.md) §6) — proves the full progress-delta save/sync loop (`userProgress/{uid}/artworks/{artworkId}`, see [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md)) before moving on to building out the rest of the coloring engine (undo/redo, magic fill, hints) on top of a confirmed-working foundation.
+Same artwork, now with progress **autosaved to local on-device storage** (no Firestore, no accounts — just local persistence so progress survives an app restart). This proves the full local save/restore loop before moving on to undo/redo depth, magic fill, and hints.
 
-## 6. Explicitly not yet
+## 6. Then: the content pipeline, in parallel
 
-During this Phase 1 → early Phase 2 window, do **not** start: gamification, community, AI generation, or billing — even though these appear early in some feature lists, they are deliberately sequenced later per [ROADMAP.md](ROADMAP.md)/[PROJECT_PLAN.md](PROJECT_PLAN.md) (Phases 5-8). Building them before the coloring engine foundation is proven risks rework if the region-format/rendering approach needs adjustment.
+Once the renderer/fill mechanic is proven (slices 1-2), start the content pipeline script (Step 3 in [PROJECT_PLAN.md](PROJECT_PLAN.md)) — it's an independent Python script with no Flutter dependency, so it can be built and run while the Flutter coloring-engine work (undo/redo polish, magic fill, hints, performance tuning) continues in parallel. The two threads converge at Step 4 (Content System), once there's both a working renderer and a real catalog to point it at.
 
-## 7. Hand-off
+## 7. Explicitly not yet
 
-Once both vertical slices above are working, proceed directly into [PROJECT_PLAN.md](PROJECT_PLAN.md)'s Phase 2 task list (undo/redo, magic fill, hints, full offline support, low-end-device perf testing) to complete the Coloring Engine phase.
+During Steps 0-4, do **not** start: accounts, cloud sync, subscriptions/billing, gamification, community, live in-app AI generation/photo-conversion, family/kids mode. These are real, valuable features — they're just sequenced **after** the MVP launches and starts earning, per [ROADMAP.md](ROADMAP.md)'s Post-MVP roadmap, not before.
+
+## 8. Hand-off
+
+Once Steps 0-2 are done (app shell + working coloring engine on a real artwork), proceed to [PROJECT_PLAN.md](PROJECT_PLAN.md) Steps 3-6 (content pipeline, content system, ads, hardening/submission) to reach public launch.

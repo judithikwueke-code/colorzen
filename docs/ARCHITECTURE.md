@@ -2,6 +2,8 @@
 
 **Status**: Draft v1.0 (Phase 0 — Planning)
 
+> **MVP v1 note**: v1 has **no Firebase Auth and no Firestore backend**. Progress/favorites/downloads live in local on-device storage only (see §6). Artwork content is served from a simple static manifest (Cloud Storage or even bundled app assets), not a live database. The Clean Architecture/feature-first structure and the coloring-engine design below still apply in full — the Data layer just talks to local storage and a static manifest fetch instead of Firestore for now; swapping in the full backend later (Post-MVP) is a Data-layer-only change given the Domain layer never depends on Firebase directly (§1).
+
 ## 1. Architecture style: Clean Architecture
 
 ```
@@ -94,6 +96,8 @@ This is what syncs to Firestore's `userProgress` subcollection (see [DATABASE_SC
 Debounced autosave triggers: on region-complete (after a short idle debounce), on app-background, and on explicit session-end. Local-first write (instant), background sync to Firestore.
 
 ## 6. Offline-first & sync strategy
+
+**[MVP v1]**: there is no remote sync at all — `drift`/`Isar` local storage *is* the only datastore for progress/favorites/downloads in v1, full stop, since there are no accounts to sync across devices. The design below is the **Post-MVP** target once accounts ship.
 
 - Local cache mirrors the relevant Firestore subset using `drift` (SQLite) or `Isar` for structured local data (progress, favorites, downloaded-artwork manifests); binary artwork assets cached directly as files.
 - Sync queue: writes happen locally first, then enqueue for background sync. Conflict resolution is **last-write-wins by `updatedAt`** at the progress-delta level — the conflict surface is small because deltas are append-only "filled region" sets rather than full-document overwrites, so even a same-artwork edit on two devices mostly merges (union of filled regions) rather than truly conflicting. Explicit test case required: artwork completed offline on device A, opened later on device B before sync completes.
