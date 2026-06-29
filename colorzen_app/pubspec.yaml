@@ -66,6 +66,7 @@ flutter:
 
   assets:
     - assets/artworks/test_1/
+    - assets/artworks/sample_1/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

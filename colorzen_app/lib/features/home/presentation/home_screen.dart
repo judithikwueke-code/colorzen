@@ -32,6 +32,11 @@ class HomeScreen extends StatelessWidget {
                 onPressed: () => context.push('/coloring/test_1'),
                 child: const Text('Try the test artwork'),
               ),
+              const SizedBox(height: 8),
+              FilledButton(
+                onPressed: () => context.push('/coloring/sample_1'),
+                child: const Text('Try a pipeline-converted artwork'),
+              ),
             ],
           ),
         ),

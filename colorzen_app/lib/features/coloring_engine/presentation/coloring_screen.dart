@@ -37,15 +37,21 @@ class _ColoringScreenState extends ConsumerState<ColoringScreen> {
     super.dispose();
   }
 
-  void _centerCanvasIfNeeded(Size viewportSize, LoadedArtwork artwork) {
+  void _fitCanvasIfNeeded(Size viewportSize, LoadedArtwork artwork) {
     if (_centered) return;
-    final dx = (viewportSize.width - artwork.manifest.width) / 2;
-    final dy = (viewportSize.height - artwork.manifest.height) / 2;
-    _transformationController.value = Matrix4.translationValues(
-      dx > 0 ? dx : 0,
-      dy > 0 ? dy : 0,
-      0,
-    );
+    final artworkWidth = artwork.manifest.width.toDouble();
+    final artworkHeight = artwork.manifest.height.toDouble();
+
+    final widthScale = viewportSize.width / artworkWidth;
+    final heightScale = viewportSize.height / artworkHeight;
+    final fitScale = (widthScale < heightScale ? widthScale : heightScale)
+        .clamp(0.1, 1.0);
+
+    final dx = (viewportSize.width - artworkWidth * fitScale) / 2;
+    final dy = (viewportSize.height - artworkHeight * fitScale) / 2;
+
+    _transformationController.value = Matrix4.translationValues(dx, dy, 0)
+      ..scale(fitScale);
     _centered = true;
   }
 
@@ -116,14 +122,14 @@ class _ColoringScreenState extends ConsumerState<ColoringScreen> {
                   child: LayoutBuilder(
                     builder: (context, constraints) {
                       WidgetsBinding.instance.addPostFrameCallback(
-                        (_) => _centerCanvasIfNeeded(
+                        (_) => _fitCanvasIfNeeded(
                           constraints.biggest,
                           artwork,
                         ),
                       );
                       return InteractiveViewer(
                         transformationController: _transformationController,
-                        minScale: 0.5,
+                        minScale: 0.1,
                         maxScale: 6,
                         child: GestureDetector(
                           onTapUp: _handleTapUp,
