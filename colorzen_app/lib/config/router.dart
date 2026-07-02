@@ -16,9 +16,9 @@ final appRouter = GoRouter(
       builder: (context, state) => const SettingsScreen(),
     ),
     GoRoute(
-      path: '/coloring/:assetName',
+      path: '/coloring/catalog/:slug',
       builder: (context, state) => ColoringScreen(
-        assetBasePath: 'assets/artworks/${state.pathParameters['assetName']}',
+        assetBasePath: 'assets/catalog/${state.pathParameters['slug']}',
       ),
     ),
   ],

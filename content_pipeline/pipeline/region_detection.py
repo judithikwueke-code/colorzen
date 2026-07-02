@@ -5,18 +5,19 @@ from scipy.ndimage import distance_transform_edt
 
 def detect_regions(
     label_image: np.ndarray,
+    color_count: int = 10,
     min_region_pixels: int | None = None,
 ) -> tuple[np.ndarray, dict]:
     """Connected-component labeling per color cluster, dropping/merging
     components smaller than min_region_pixels into their nearest neighbor.
-    Defaults to ~0.3% of the image area, since smaller slivers (typically
-    blended-edge artifacts from noise reduction, not real shapes) end up too
-    small to tap on a touchscreen even if kept as their own region/color.
+    Defaults scale with color_count: fewer colors (easy tier) means bigger,
+    more reliably tappable regions are required; more colors (expert tier)
+    permits smaller ones, since detail is the point at that difficulty.
     Returns (region_id_image HxW, region_id -> {colorLabel, pixelCount,
     centroidX, centroidY})."""
     height, width = label_image.shape
     if min_region_pixels is None:
-        min_region_pixels = max(60, int(height * width * 0.003))
+        min_region_pixels = max(60, int(height * width * 0.1 / color_count))
     region_id_image = np.zeros((height, width), dtype=np.int32)
     region_meta: dict[int, dict] = {}
     next_region_id = 1
@@ -58,5 +59,9 @@ def _fill_dropped_pixels(region_id_image: np.ndarray) -> np.ndarray:
 
 
 def _recompute_pixel_counts(region_id_image: np.ndarray, region_meta: dict) -> None:
+    """Recomputes pixel count against each region's final (post-merge)
+    shape. Label placement is now handled downstream by vectorize.py's
+    representative_point() on the simplified polygon, which is more
+    accurate than a raster distance-transform pole-of-inaccessibility."""
     for region_id, meta in region_meta.items():
         meta["pixelCount"] = int((region_id_image == region_id).sum())

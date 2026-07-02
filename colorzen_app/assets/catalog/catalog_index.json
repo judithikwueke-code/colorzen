@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "fox",
+    "title": "Fox",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "slug": "whale",
+    "title": "Whale",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "slug": "rabbit",
+    "title": "Rabbit",
+    "category": "animals",
+    "difficulty": "easy"
+  },
+  {
+    "slug": "mountain_lake",
+    "title": "Mountain Lake",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "slug": "tree",
+    "title": "Tree",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "slug": "sunflower",
+    "title": "Sunflower",
+    "category": "nature",
+    "difficulty": "medium"
+  },
+  {
+    "slug": "cactus",
+    "title": "Cactus",
+    "category": "nature",
+    "difficulty": "easy"
+  },
+  {
+    "slug": "forest",
+    "title": "Forest",
+    "category": "nature",
+    "difficulty": "medium"
+  },
+  {
+    "slug": "stars_pattern",
+    "title": "Stars",
+    "category": "patterns",
+    "difficulty": "easy"
+  },
+  {
+    "slug": "lighthouse",
+    "title": "Lighthouse",
+    "category": "landmarks",
+    "difficulty": "medium"
+  },
+  {
+    "slug": "castle",
+    "title": "Castle",
+    "category": "landmarks",
+    "difficulty": "medium"
+  },
+  {
+    "slug": "coffee_cup",
+    "title": "Coffee Cup",
+    "category": "objects",
+    "difficulty": "easy"
+  },
+  {
+    "slug": "bicycle",
+    "title": "Bicycle",
+    "category": "objects",
+    "difficulty": "medium"
+  },
+  {
+    "slug": "umbrella",
+    "title": "Umbrella",
+    "category": "objects",
+    "difficulty": "easy"
+  }
+]

@@ -37,7 +37,6 @@ dependencies:
   flutter_riverpod: ^3.3.2
   riverpod_annotation: ^4.0.3
   go_router: ^17.3.0
-  image: ^4.9.1
   shared_preferences: ^2.5.5
 
 dev_dependencies:
@@ -65,8 +64,21 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/artworks/test_1/
-    - assets/artworks/sample_1/
+    - assets/catalog/catalog_index.json
+    - assets/catalog/bicycle/
+    - assets/catalog/cactus/
+    - assets/catalog/castle/
+    - assets/catalog/coffee_cup/
+    - assets/catalog/forest/
+    - assets/catalog/fox/
+    - assets/catalog/lighthouse/
+    - assets/catalog/mountain_lake/
+    - assets/catalog/rabbit/
+    - assets/catalog/stars_pattern/
+    - assets/catalog/sunflower/
+    - assets/catalog/tree/
+    - assets/catalog/umbrella/
+    - assets/catalog/whale/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

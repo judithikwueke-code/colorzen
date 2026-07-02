@@ -8,6 +8,7 @@ from pipeline.numbering import assign_palette_and_numbers
 from pipeline.preprocessing import preprocess
 from pipeline.quantization import DIFFICULTY_COLOR_COUNTS, quantize
 from pipeline.region_detection import detect_regions
+from pipeline.vectorize import representative_point, vectorize_region
 
 
 def _resize_to_max_dimension(image, max_dimension: int):
@@ -28,15 +29,31 @@ def convert(image_path: str, output_dir: str, difficulty: str, max_dimension: in
 
     preprocessed = preprocess(image)
     label_image, palette = quantize(preprocessed, difficulty)
-    region_id_image, region_meta = detect_regions(label_image)
+    region_id_image, region_meta = detect_regions(
+        label_image, color_count=DIFFICULTY_COLOR_COUNTS[difficulty]
+    )
     region_meta, palette_list = assign_palette_and_numbers(region_meta, palette)
 
+    regions_export = []
+    for region_id, meta in region_meta.items():
+        polygons = vectorize_region(region_id_image, region_id)
+        if not polygons:
+            continue
+        label_x, label_y = representative_point(polygons)
+        regions_export.append({
+            "id": region_id,
+            "colorId": meta["colorId"],
+            "labelX": round(label_x, 1),
+            "labelY": round(label_y, 1),
+            "polygons": [
+                {"exterior": p["exterior"], "holes": p["holes"]} for p in polygons
+            ],
+        })
+
     height, width = region_id_image.shape
-    export_artwork(
-        Path(output_dir), width, height, difficulty, palette_list, region_id_image, region_meta
-    )
+    export_artwork(Path(output_dir), width, height, difficulty, palette_list, regions_export)
     print(
-        f"Exported {len(region_meta)} regions, {len(palette_list)} colors "
+        f"Exported {len(regions_export)} regions, {len(palette_list)} colors "
         f"({width}x{height}) to {output_dir}"
     )
 
